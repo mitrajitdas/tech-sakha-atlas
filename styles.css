@@ -243,9 +243,9 @@ button{font-family:inherit;cursor:pointer}
 .faq-qtext{flex:1;font-size:17px;font-weight:700;line-height:1.35}
 .faq-plus{flex:none;width:38px;height:38px;border-radius:50%;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:400;transition:transform .3s,background .3s}
 .faq-item.open .faq-plus{background:var(--violet);transform:rotate(45deg)}
-.faq-a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s ease;overflow:hidden}
-.faq-item.open .faq-a{grid-template-rows:1fr}
-.faq-bubble{overflow:hidden;min-height:0;display:flex;gap:12px;align-items:flex-start;margin:0 22px 22px;background:var(--violet-pale);border-radius:4px 18px 18px 18px;padding:16px}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .4s ease}
+.faq-item.open .faq-a{max-height:420px}
+.faq-bubble{overflow:hidden;display:flex;gap:12px;align-items:flex-start;margin:0 22px 22px;background:var(--violet-pale);border-radius:4px 18px 18px 18px;padding:16px}
 .faq-bubble img{width:36px;height:36px;border-radius:50%;object-fit:cover;flex:none}
 .faq-bubble p{font-size:15.5px;line-height:1.6;color:var(--body)}
 
