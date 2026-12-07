@@ -62,7 +62,7 @@
     if (reduceMotion) {
       rotWord.textContent = words[0];
     } else {
-      var wordIndex = 0, charIndex = words[0].length, deleting = false;
+      var wordIndex = 0, charIndex = words[0].length, deleting = true;
       (function tick() {
         var current = words[wordIndex];
         if (deleting) {
