@@ -97,19 +97,33 @@
     ['banao.', 'launch karo.'],
     { hold: 2400, startOnVisible: true });
 
-  /* ---------- Marquee speeds (measured px/s, calibrated from real widths) ---------- */
-  function calibrateMarquee(track, pxPerSec) {
+  /* ---------- Marquees: rAF-driven, exact px/s, seamless wrap ----------
+     Tracks repeat one pattern several times (hero/bottom: 4 items x 3
+     copies; brands: 7 phrases x 2 copies), so the wrap distance is the
+     width of ONE copy, not half the track. CSS keyframe animations were
+     removed for these tracks: rAF sets translateX directly, so speed and
+     direction are exact. dir +1 = right, -1 = left. */
+  function driveMarquee(track, pxPerSec, dir, copies) {
     if (!track || reduceMotion) return;
-    var half = track.scrollWidth / 2;
-    if (half > 0) track.style.animationDuration = (half / pxPerSec) + 's';
+    track.style.animation = 'none';
+    var unit = 0, start = null;
+    function measure() { unit = track.scrollWidth / copies; }
+    measure();
+    window.addEventListener('resize', measure);
+    function frame(now) {
+      if (start === null) start = now;
+      if (!unit) measure();
+      var t = (now - start) / 1000;
+      var off = (t * pxPerSec) % unit;
+      var x = dir > 0 ? -unit + off : -off;
+      track.style.transform = 'translateX(' + x + 'px)';
+      requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
   }
-  function calibrateAllMarquees() {
-    calibrateMarquee(document.getElementById('hero-strip-track'), 110); // rightward
-    calibrateMarquee(document.getElementById('marquee-track'), 50);     // leftward
-    calibrateMarquee(document.getElementById('bottom-track'), 108);     // leftward
-  }
-  window.addEventListener('load', calibrateAllMarquees);
-  calibrateAllMarquees();
+  driveMarquee(document.getElementById('hero-strip-track'), 110, 1, 3); // rightward
+  driveMarquee(document.getElementById('marquee-track'), 50, -1, 2);     // leftward
+  driveMarquee(document.getElementById('bottom-track'), 108, -1, 3);     // leftward
 
   /* ---------- Scroll reveals (complete <1s) ---------- */
   var revealObserver = new IntersectionObserver(function (entries) {
@@ -250,7 +264,6 @@
   window.addEventListener('scroll', onScroll, { passive: true });
   window.addEventListener('resize', function () {
     measurePaths();
-    calibrateAllMarquees();
     onScroll();
   });
   measurePaths();
